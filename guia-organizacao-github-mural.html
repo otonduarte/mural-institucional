@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia: Organização no GitHub — Mural de Trajetórias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A2A2C;
+    --petrol: #234E52;
+    --petrol-soft: #3A6B6F;
+    --muted: #5C6B6C;
+    --paper: #F4F4F0;
+    --card: #FBFBF8;
+    --line: #DBD9D7;
+    --ok: #2E7D5B;
+    --warn: #B5731E;
+    --alert: #AE3A38;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --display: 'Space Grotesk', var(--sans);
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    padding: 28px 18px 100px;
+    max-width: 860px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    border: 1.5px solid var(--petrol);
+    border-radius: 14px;
+    background: var(--card);
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  header .top {
+    background: var(--petrol);
+    color: #EAF1F0;
+    padding: 18px 20px;
+  }
+  header h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 24px;
+    margin: 0 0 2px 0;
+  }
+  header .sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  header .meta {
+    padding: 14px 20px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 32px 0 14px 0;
+    padding-bottom: 8px;
+    border-bottom: 2.5px solid var(--ink);
+  }
+  h3 {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 20px 0 10px 0;
+  }
+  p {
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  ul, ol {
+    margin: 12px 0 12px 24px;
+    padding: 0;
+  }
+  li {
+    margin: 8px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .box {
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    border-left: 4px solid;
+  }
+  .box.warn {
+    background: #F6ECDB;
+    border-left-color: var(--warn);
+    color: #5D3E1F;
+  }
+  .box strong {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .box ul {
+    margin: 10px 0 0 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .card h3 {
+    margin-top: 0;
+  }
+
+  pre {
+    background: #2A2A2A;
+    color: #E0E0E0;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 12px 0;
+    border-left: 4px solid var(--petrol);
+  }
+  code {
+    font-family: var(--mono);
+    background: #E8E7DF;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    background: var(--petrol);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+  }
+  .toc h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  .toc ol {
+    list-style: decimal inside;
+  }
+  .toc li {
+    margin: 6px 0;
+    font-size: 13px;
+  }
+  .toc a {
+    color: var(--petrol);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+
+  section {
+    margin: 36px 0;
+    scroll-margin-top: 80px;
+  }
+
+  footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: var(--petrol);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 16px;
+  }
+  .cta-button:hover {
+    background: var(--petrol-soft);
+  }
+
+  @media print {
+    body { padding: 0; }
+    .toc { display: none; }
+    section { page-break-inside: avoid; }
+    .card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="sub">Guia Prático</div>
+    <h1>Organização no GitHub</h1>
+  </div>
+  <div class="meta">📦 Mural de Trajetórias — Programa PRESENÇA</div>
+</header>
+
+<div class="toc">
+  <h3>Índice rápido</h3>
+  <ol>
+    <li><a onclick="document.getElementById('s1').scrollIntoView()">Pré-requisitos</a></li>
+    <li><a onclick="document.getElementById('s2').scrollIntoView()">Estrutura de pastas</a></li>
+    <li><a onclick="document.getElementById('s3').scrollIntoView()">Arquivos críticos</a></li>
+    <li><a onclick="document.getElementById('s4').scrollIntoView()">README e Documentação</a></li>
+    <li><a onclick="document.getElementById('s5').scrollIntoView()">Deploy e commits</a></li>
+    <li><a onclick="document.getElementById('s6').scrollIntoView()">Segurança</a></li>
+    <li><a onclick="document.getElementById('s7').scrollIntoView()">Checklist final</a></li>
+  </ol>
+</div>
+
+<!-- S1 -->
+<section id="s1">
+  <h2>1. Pré-requisitos (o que você precisa)</h2>
+  
+  <p><strong>Você já tem:</strong></p>
+  <ul>
+    <li>✓ Conta GitHub criada</li>
+    <li>✓ Código do Mural no seu PC (numa pasta)</li>
+    <li>✓ Arquivo .env.local com chaves Supabase e Cloudinary</li>
+  </ul>
+
+  <p><strong>Precisa instalar agora:</strong></p>
+  <ul>
+    <li><strong>Git</strong> — abra terminal/cmd e digite: <code>git --version</code></li>
+    <li>Se não tiver, baixe em <code>https://git-scm.com</code></li>
+  </ul>
+
+  <div class="box warn">
+    <strong>Tempo estimado deste guia: 1-2 horas</strong>
+    <p>Pode fazer tudo hoje, ou em partes.</p>
+  </div>
+</section>
+
+<!-- S2 -->
+<section id="s2">
+  <h2>2. Estrutura de pastas (organize assim)</h2>
+  
+  <p>Seu repositório deve ficar organizado assim:</p>
+
+  <pre>mural-presenca/
+├── .github/          (automações — deixa vazio por enquanto)
+├── .gitignore        (arquivo que diz ao Git o que ignorar)
+├── .env.example      (template de variáveis, SEM valores reais)
+├── public/           (imagens, favicon, estáticos)
+├── src/
+│   ├── components/   (componentes React reutilizáveis)
+│   ├── pages/        (páginas do app)
+│   ├── services/     (funções de API, Supabase)
+│   ├── hooks/        (React hooks customizados)
+│   ├── utils/        (funções auxiliares)
+│   ├── App.jsx
+│   └── main.jsx
+├── docs/             (documentação em Markdown)
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   └── SETUP.md
+├── package.json
+├── package-lock.json
+├── vite.config.js    (ou react-scripts se for CRA)
+├── README.md         (principal — o primeiro que alguém lê)
+└── LICENSE           (MIT, por exemplo)</pre>
+
+  <p><strong>Se já tem código</strong>, apenas reorganize em pastas. Se estiver tudo junto numa pasta, separe em src/components, src/pages, etc.</p>
+</section>
+
+<!-- S3 -->
+<section id="s3">
+  <h2>3. Arquivos críticos</h2>
+
+  <h3>3a. .gitignore (CRÍTICO PARA SEGURANÇA)</h3>
+  
+  <p>Crie um arquivo chamado <code>.gitignore</code> na raiz do seu projeto (mesmo nível que package.json). Copie EXATAMENTE isto:</p>
+
+  <pre># Dependências
+node_modules/
+.npm
+
+# Variáveis de ambiente (NUNCA suba!)
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+.next/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*</pre>
+
+  <div class="box warn">
+    <strong>⚠️ Este arquivo evita que você vaze secrets (chaves/senhas)</strong>
+    <p>Tudo que está aqui NÃO vai pro GitHub. .env.local fica só no seu PC.</p>
+  </div>
+
+  <h3>3b. .env.example (SOBE PRO GITHUB)</h3>
+  
+  <p>Crie um arquivo <code>.env.example</code> na raiz. Cole o seu <code>.env.local</code>, mas <strong>SEM os valores reais</strong>:</p>
+
+  <pre># Supabase
+VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=seu_anon_key_aqui
+
+# Cloudinary
+VITE_CLOUDINARY_CLOUD_NAME=seu_cloud_name
+VITE_CLOUDINARY_UPLOAD_PRESET=seu_preset
+
+# Firebase (se usar)
+VITE_FIREBASE_CONFIG={"apiKey":"..."}</pre>
+
+  <p>Isto documenta quais variáveis são necessárias. Quando alguém clonar, copia .env.example → .env.local e preenche os valores reais.</p>
+</section>
+
+<!-- S4 -->
+<section id="s4">
+  <h2>4. README.md e Documentação</h2>
+
+  <h3>README.md (o primeiro arquivo que alguém lê)</h3>
+  
+  <p>Crie na raiz um arquivo <code>README.md</code>. Copie e adapte:</p>
+
+  <pre># Mural de Trajetórias
+
+Ferramenta colaborativa do Programa PRESENÇA da SME-RIO.
+
+## O que é
+
+Permite que participantes registrem e compartilhem relatos e materiais.
+
+## Stack
+
+- React 18 + Vite
+- Supabase (PostgreSQL + Auth)
+- Vercel (hospedagem)
+- Cloudinary (mídia)
+
+## Início rápido
+
+```bash
+git clone https://github.com/seu-usuario/mural-presenca.git
+cd mural-presenca
+npm install
+cp .env.example .env.local
+# Preencha .env.local com suas chaves
+npm run dev
+```
+
+Acesse http://localhost:5173
+
+## Estrutura
+
+- `src/` - Código React
+- `docs/` - Documentação técnica
+- `public/` - Imagens estáticas
+
+## Segurança
+
+- RLS ativado no Supabase
+- Nunca suba .env
+- Veja docs/SECURITY.md
+
+## Contato
+
+[seu-email@sme.prefeitura.rj.gov.br]</pre>
+
+  <h3>docs/ARCHITECTURE.md (como funciona)</h3>
+  
+  <pre># Arquitetura do Mural
+
+## Fluxo
+
+1. Usuário loga via Supabase Auth
+2. React faz requisição à API Supabase
+3. RLS valida: "pode ler este dado?"
+4. Banco retorna dados (ou bloqueia)
+5. Frontend renderiza na tela
+
+## Componentes
+
+- App.jsx - Roteador
+- pages/Feed.jsx - Lista de trajetórias
+- components/TrajectoryCard.jsx - Card individual
+- services/supabase.js - Funções de API
+
+## Segurança
+
+- service_role key: nunca no frontend
+- anon key: única chave que vai no React
+- RLS policies: bloqueiam acesso indevido</pre>
+
+  <h3>docs/DATABASE.md (schema e RLS)</h3>
+  
+  <pre># Banco de dados
+
+## Tabela: trajetorias
+
+| Coluna | Tipo | Notas |
+|--------|------|-------|
+| id | uuid | Primary key |
+| user_id | uuid | Foreign key → auth.users |
+| titulo | text | |
+| conteudo | text | |
+| created_at | timestamp | |
+
+## RLS Policies
+
+SELECT: `auth.uid() = user_id`
+INSERT: `auth.uid()::text = user_id::text`
+UPDATE: `auth.uid() = user_id`
+DELETE: `auth.uid() = user_id`</pre>
+</section>
+
+<!-- S5 -->
+<section id="s5">
+  <h2>5. Deploy e versionamento</h2>
+
+  <h3>Fluxo de trabalho (local → GitHub → Vercel)</h3>
+
+  <table>
+    <tr>
+      <th>Passo</th>
+      <th>O que fazer</th>
+      <th>Resultado</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Edita código no PC</td>
+      <td>Cria mudanças</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code>npm run dev</code></td>
+      <td>Testa localmente</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><code>git add .</code></td>
+      <td>Stage (prepara) mudanças</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><code>git commit -m "Mensagem clara"</code></td>
+      <td>Salva localmente</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><code>git push origin main</code></td>
+      <td>Sobe pro GitHub</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>—</td>
+      <td>Vercel detecta, faz build, publica automático</td>
+    </tr>
+  </table>
+
+  <h3>Mensagens de commit (sejam claras!)</h3>
+
+  <p><strong>BOM:</strong></p>
+  <ul>
+    <li>"Ativa RLS no Supabase — protege dados"</li>
+    <li>"Corrige erro ao carregar trajetórias em mobile"</li>
+    <li>"Adiciona Política de Privacidade no footer"</li>
+  </ul>
+
+  <p><strong>RUIM (não faça):</strong></p>
+  <ul>
+    <li>"fix"</li>
+    <li>"atualizações"</li>
+    <li>"mexeu em coisas"</li>
+  </ul>
+
+  <h3>Versionamento: X.Y.Z</h3>
+
+  <ul>
+    <li><strong>1.0.0</strong> — Lançamento inicial</li>
+    <li><strong>1.1.0</strong> — Nova feature (compatível com 1.0)</li>
+    <li><strong>1.1.1</strong> — Bug fix</li>
+    <li><strong>2.0.0</strong> — Mudança quebra compatibilidade</li>
+  </ul>
+</section>
+
+<!-- S6 -->
+<section id="s6">
+  <h2>6. Segurança — O que NUNCA fazer</h2>
+
+  <div class="box warn">
+    <strong>Estes pontos determinam se seu projeto está seguro ou não</strong>
+  </div>
+
+  <h3>❌ NUNCA fazer:</h3>
+  <ul>
+    <li>Fazer <code>git add .env</code> e commit (vaza secrets)</li>
+    <li>Escrever chaves no código (ex: <code>const KEY = 'sk-123abc'</code>)</li>
+    <li>Usar chave <code>service_role</code> no frontend React</li>
+    <li>Desabilitar RLS em produção</li>
+    <li>Committar <code>node_modules/</code>, <code>dist/</code>, <code>.next/</code></li>
+  </ul>
+
+  <h3>✓ SEMPRE fazer:</h3>
+  <ul>
+    <li>Usar <code>.env.local</code> (ignorado por .gitignore)</li>
+    <li>Usar <code>VITE_SUPABASE_ANON_KEY</code> no frontend</li>
+    <li>Manter <code>service_role</code> só no backend</li>
+    <li>RLS ativado com policies configuradas</li>
+    <li>Rever o .gitignore antes de fazer primeiro push</li>
+  </ul>
+</section>
+
+<!-- S7 -->
+<section id="s7">
+  <h2>7. Checklist final (antes de considerar FEITO)</h2>
+
+  <p>Marque mentalmente conforme vai fazendo:</p>
+
+  <ul style="list-style: none; padding: 0;">
+    <li>☐ Repositório criado no GitHub (privado ou público)</li>
+    <li>☐ Código organizado em pastas (src/, docs/, public/)</li>
+    <li>☐ <code>.gitignore</code> criado com conteúdo correto</li>
+    <li>☐ <code>.env.example</code> existe sem valores reais</li>
+    <li>☐ <code>README.md</code> completo e funcional</li>
+    <li>☐ <code>docs/ARCHITECTURE.md</code> explicando a arquitetura</li>
+    <li>☐ <code>docs/DATABASE.md</code> com schema e RLS</li>
+    <li>☐ <code>package.json</code> e <code>package-lock.json</code> no repositório</li>
+    <li>☐ RLS ativado em TODAS as tabelas Supabase</li>
+    <li>☐ <code>service_role</code> key NÃO está no frontend</li>
+    <li>☐ Commits têm mensagens claras</li>
+    <li>☐ Vercel conectado ao repositório (auto-deploy)</li>
+    <li>☐ Política de Privacidade documentada/linkada</li>
+    <li>☐ LICENSE incluído (MIT ou similar)</li>
+  </ul>
+
+  <div class="box warn">
+    <strong>Se todos os itens acima estão ✓</strong>
+    <p>Seu projeto está organizado profissionalmente, seguro e pronto para produção.</p>
+  </div>
+</section>
+
+<footer>
+  Guia de Organização GitHub — Mural de Trajetórias<br>
+  Salve este arquivo ou imprima (Ctrl+P → PDF) para referência.<br>
+  Última atualização: Junho 2026
+</footer>
+
+</body>
+</html>
